@@ -63,16 +63,16 @@ export namespace Week {
 
 export async function buildEmbed(menu: string): Promise<EmbedBuilder> {
   
-  const response = await getImage("kanakeitto");
-  const data = await response.json();
-  const firstImage = data.results[0];
-  console.log(firstImage);
+  // const response = await getImage("kanakeitto");
+  // const data = await response.json();
+  // const firstImage = data.results[0];
+  // console.log(firstImage);
 
-  const thumbnailUrl = firstImage.thumbnail.src;
-  const originalUrl = firstImage.properties.url;
+  // const thumbnailUrl = firstImage.thumbnail.src;
+  // const originalUrl = firstImage.properties.url;
 
-  console.log(thumbnailUrl);
-  console.log(originalUrl);
+  // console.log(thumbnailUrl);
+  // console.log(originalUrl);
 
   const embed = new EmbedBuilder()
     .setColor(0xbc4749)
@@ -80,7 +80,6 @@ export async function buildEmbed(menu: string): Promise<EmbedBuilder> {
     .setURL("https://fi.jamix.cloud/apps/menu/?anro=96786")
     .setDescription(menu)
     .setFooter({ text: `${24 - new Date().getDate() - 1} yötä jouluun!` })
-    .setImage(thumbnailUrl);
   // TODO: Make the content appear as fields (with EmbedBuilder#addFields)
   // rather than plain text
 
