@@ -12,7 +12,7 @@ export async function execute(interaction: Interaction) {
   const dateObj = getDate();
   const day = (dateObj.getDay() + 6) % 7;
   const menu = await getMenuDay(day);
-  const embed = buildEmbed(menu);
+  const embed = await buildEmbed(menu);
   const buttons = Day.buildButtons(dateObj);
 
   // const menu = await getWeek();

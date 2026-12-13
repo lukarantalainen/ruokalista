@@ -1,6 +1,6 @@
 import { ActionRowBuilder, ButtonStyle, EmbedBuilder } from "discord.js";
 import { Button } from "../types/button.js";
-import { getDate } from "../utils.js";
+import { getDate, getImage } from "../utils.js";
 
 export namespace Day {
   export const name = "lyseo:show-day";
@@ -61,11 +61,28 @@ export namespace Week {
   }
 }
 
-export function buildEmbed(menu: string): EmbedBuilder {
+export async function buildEmbed(menu: string): Promise<EmbedBuilder> {
+  
+  const response = await getImage("kanakeitto");
+  const data = await response.json();
+  const firstImage = data.results[0];
+  console.log(firstImage);
+
+  const thumbnailUrl = firstImage.thumbnail.src;
+  const originalUrl = firstImage.properties.url;
+
+  console.log(thumbnailUrl);
+  console.log(originalUrl);
+
   const embed = new EmbedBuilder()
-    .setColor(0x16216a)
-    .setTitle('Lyseo ruokalista')
+    .setColor(0xbc4749)
+    .setTitle("Lyseo ruokalista 🎅🏻")
+    .setURL("https://fi.jamix.cloud/apps/menu/?anro=96786")
     .setDescription(menu)
+    .setFooter({ text: `${24 - new Date().getDate() - 1} yötä jouluun!` })
+    .setImage(thumbnailUrl);
+  // TODO: Make the content appear as fields (with EmbedBuilder#addFields)
+  // rather than plain text
 
   return embed;
 }

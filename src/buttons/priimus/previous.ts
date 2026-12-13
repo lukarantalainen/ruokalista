@@ -8,7 +8,7 @@ export async function execute(interaction: ButtonInteraction) {
   let date = getDayFromButton(interaction.customId);
 
   const menu = await getMenuDay(date);
-  const embed = buildEmbed(menu);
+  const embed = await buildEmbed(menu);
   const dateObj = getDateFromString(interaction.customId);
   const buttons = Previous.updateButtons(dateObj);
   await interaction.update({

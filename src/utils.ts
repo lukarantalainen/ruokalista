@@ -49,3 +49,15 @@ export function getDate() {
   return date;
 }
 
+export async function getImage(query: string) {
+  const token = process.env.BRAVE_SEARCH_TOKEN || "";
+  const url = `https://api.search.brave.com/res/v1/images/search?q=${query}`;
+  const response = await fetch(url, {
+    method: "GET",
+    headers: {
+      "X-Subscription-Token": token,
+    },
+  });
+
+  return response;
+}

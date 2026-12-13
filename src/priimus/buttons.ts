@@ -82,11 +82,38 @@ export namespace Week {
   }
 }
 
-export function buildEmbed(menu: string): EmbedBuilder {
+async function getImage(query: string) {
+  const token = process.env.BRAVE_SEARCH_TOKEN || "";
+  const url = `https://api.search.brave.com/res/v1/images/search?q=${query}`;
+  const response = await fetch(url, {
+    method: "GET",
+    headers: {
+      "X-Subscription-Token": token,
+    },
+  });
+
+  return response;
+}
+
+
+export async function buildEmbed(menu: string): Promise<EmbedBuilder> {
+  const response = await getImage("jauhelihakeitto");
+  const data = await response.json();
+  const firstImage = data.results[0];
+  console.log(firstImage);
+
+  const thumbnailUrl = firstImage.thumbnail.src;
+  const originalUrl = firstImage.properties.url;
+
+  console.log(thumbnailUrl);
+  console.log(originalUrl);
+
   const embed = new EmbedBuilder()
-    .setColor(0x4dbfbb)
+    .setColor(0x6a994e)
     .setTitle('Priimus ruokalista')
     .setDescription(menu)
+    .setFooter({ text: `${24 - new Date().getDate() - 1} yötä jouluun!` })
+    .setImage(thumbnailUrl);
 
   return embed;
 }

@@ -6,7 +6,7 @@ import { buildEmbed, Week } from "../../priimus/buttons.js";
 export const name = Week.name;
 export async function execute(interaction: ButtonInteraction) {
   const menu = await getWeek();
-  const embed = buildEmbed(menu);
+  const embed = await buildEmbed(menu);
   const buttons = Week.buildButtons();
   await interaction.update({
     embeds: [embed],
