@@ -7,10 +7,11 @@ import { getDate } from "../../utils.js";
 export const data = new SlashCommandBuilder().setName('lyseo').setDescription('Lyseon ruokalista.');
 export async function execute(interaction: Interaction) {
   if (!interaction.isChatInputCommand()) return;
-  const today = getToday();
-  const menu = await getMenuDayString(today);
-  const embed = buildEmbed(menu);
+
   const dateObj = getDate();
+  const day = (dateObj.getDay() + 6) % 7;
+  const menu = await getMenuDayString(day);
+  const embed = buildEmbed(menu);
   const buttons = Day.buildButtons(dateObj);
 
   // console.log({

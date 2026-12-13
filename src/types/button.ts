@@ -1,5 +1,5 @@
 import { ButtonBuilder } from "discord.js";
-import { formatDate } from "../utils.js";
+import { getStringFromDate } from "../utils.js";
 
 export interface ButtonInterface {
   name: string;
@@ -17,7 +17,7 @@ export class Button extends ButtonBuilder {
 
   setDate(date: Date): Button {
     this.date = date;
-    const dateStr = formatDate(date);
+    const dateStr = getStringFromDate(date);
     const id = `${this.id}:${dateStr}`;
     this.setCustomId(id);
     return this;
@@ -27,7 +27,7 @@ export class Button extends ButtonBuilder {
     this.date = new Date(this.date);
     this.date.setDate(this.date.getDate() + 1);
 
-    const dateStr = formatDate(this.date);
+    const dateStr = getStringFromDate(this.date);
     const id = `${this.id}:${dateStr}`;
     this.setCustomId(id);
     return this;
@@ -37,7 +37,7 @@ export class Button extends ButtonBuilder {
     this.date = new Date(this.date);
     this.date.setDate(this.date.getDate() - 1);
 
-    const dateStr = formatDate(this.date);
+    const dateStr = getStringFromDate(this.date);
     const id = `${this.id}:${dateStr}`;
     this.setCustomId(id);
     return this;

@@ -16,10 +16,8 @@ export namespace Day {
     const next = Next.createButton(date).incrementDate();
     const row = new ActionRowBuilder<Button>().addComponents(previous, next, week);
 
-  return row;
-}
-
-
+    return row;
+  }
 }
 
 export namespace Next {

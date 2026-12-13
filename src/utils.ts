@@ -1,23 +1,20 @@
-export function formatDate(date: Date): string {
+export function getStringFromDate(date: Date): string {
   const year = String(date.getFullYear());
   const month = date.getMonth() + 1;
-  const day = date.getDate();
+  let day = String(date.getDate());
+  if (day.length == 1) {
+    day = "0" + day;
+  };
   const dateStr = year + month + day;
   return (dateStr || "");
 }
 
 export function getDayFromButton(customId: string): number {
-  const split: string[] = customId.split(":");
-  const dateStr = split[2] || "";
-  const year = dateStr.substring(0, 4);
-  const month = dateStr.substring(4, 6);
-  const day = dateStr.substring(6, 8);
-  const date = new Date(Number(year), Number(month) - 1, Number(day));
-
+  const date = getDateFromString(customId);
   return (date.getDay() + 6) % 7;
 }
 
-export function getDateFromButton(customId: string): Date {
+export function getDateFromString(customId: string): Date {
   const split: string[] = customId.split(":");
   const dateStr = split[2] || "";
   const year = dateStr.substring(0, 4);

@@ -1,6 +1,6 @@
 import { TTLCache } from "@isaacs/ttlcache";
 import { Day, MenuDay, MenuItem } from "../types/types.js";
-import { formatDate } from "../utils.js";
+import { getStringFromDate } from "../utils.js";
 
 export function getToday() {
   return (new Date().getDay() + 6) % 7;
@@ -14,8 +14,8 @@ export async function getMenuDayString(day: number): Promise<string> {
 export async function getMenuWeekString() {
   const today = new Date(Date.now());
 
-  const monday = formatDate(getMonday(today));
-  const friday = formatDate(getFriday(today));
+  const monday = getStringFromDate(getMonday(today));
+  const friday = getStringFromDate(getFriday(today));
   const data = await getMenuJson(monday, friday);
 
   const dishes = await getDishes(data);
@@ -31,7 +31,7 @@ const cache = new TTLCache(options);
 
 async function getMenuJson(start: string, end: string): Promise<Record<any, any>> {
   const url = `https://fi.jamix.cloud/apps/menuservice/rest/haku/menu/96786/10?lang=fi&date=${start}&date2=${end}`;
-
+  console.log(url);
   if (cache.has(url)) {
     const json = cache.get(url);
     return json || {};
@@ -124,8 +124,8 @@ async function getDishes(menu: any): Promise<Array<MenuDay>> {
 async function getMenuDay(day: Day): Promise<MenuDay> {
   const today = new Date(Date.now());
 
-  const monday = formatDate(getMonday(today));
-  const friday = formatDate(getFriday(today));
+  const monday = getStringFromDate(getMonday(today));
+  const friday = getStringFromDate(getFriday(today));
   const data = await getMenuJson(monday, friday);
 
   const dishes = await getDishes(data);

@@ -1,6 +1,6 @@
 import type { ButtonInteraction } from "discord.js";
 import { getMenuDay } from "../../priimus/priimus.js";
-import { getDateFromButton, getDayFromButton } from "../../utils.js";
+import { getDateFromString, getDayFromButton } from "../../utils.js";
 import { buildEmbed, Next } from "../../priimus/buttons.js";
 
 export const name = Next.name;
@@ -9,7 +9,7 @@ export async function execute(interaction: ButtonInteraction) {
 
   const menu = await getMenuDay(day);
   const embed = buildEmbed(menu);
-  const dateObj = getDateFromButton(interaction.customId);
+  const dateObj = getDateFromString(interaction.customId);
   const buttons = Next.updateButtons(dateObj);
   await interaction.update({
     embeds: [embed],

@@ -1,6 +1,5 @@
 import { Collection } from "discord.js";
 import type { Command } from "./command.js";
-import type { Lyseo, Priimus } from "./types.ts";
 
 declare module "discord.js" {
   interface Client {

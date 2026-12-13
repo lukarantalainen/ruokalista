@@ -10,11 +10,9 @@ export async function execute(interaction: Interaction) {
   if (!interaction.isChatInputCommand()) return;
 
   const dateObj = getDate();
-
   const day = (dateObj.getDay() + 6) % 7;
   const menu = await getMenuDay(day);
   const embed = buildEmbed(menu);
-
   const buttons = Day.buildButtons(dateObj);
 
   // const menu = await getWeek();

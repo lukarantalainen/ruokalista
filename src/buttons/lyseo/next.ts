@@ -1,6 +1,6 @@
 import type { ButtonInteraction } from "discord.js";
 import { getMenuDayString } from "../../lyseo/jamix.js";
-import { getDateFromButton, getDayFromButton } from "../../utils.js";
+import { getDateFromString, getDayFromButton } from "../../utils.js";
 import { buildEmbed, Day, Next } from "../../lyseo/buttons.js";
 
 export const name = Next.name;
@@ -9,7 +9,7 @@ export async function execute(interaction: ButtonInteraction) {
 
   const menu = await getMenuDayString(date);
   const embed = buildEmbed(menu);
-  const dateObj = getDateFromButton(interaction.customId);
+  const dateObj = getDateFromString(interaction.customId);
   const buttons = Day.buildButtons(dateObj);
   await interaction.update({
     embeds: [embed],
