@@ -8,7 +8,7 @@ export namespace Day {
 
   export function createButton(): Button {
     const date = getDate();
-    return new Button(name).setLabel("Näytä päivä").setStyle(ButtonStyle.Primary).setDate(date);
+    return new Button(name).setLabel("Näytä päivä").setDate(date).setStyle(ButtonStyle.Primary);
   }
 
   export function buildButtons(date: Date): ActionRowBuilder<Button> {

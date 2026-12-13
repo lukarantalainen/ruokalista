@@ -1,19 +1,14 @@
-import { ButtonBuilder, ButtonStyle, type ButtonInteraction } from "discord.js";
-import { getMenuWeekString } from "../../jamix/jamix.js";
-import { buildButtonsWeek, buildEmbed } from "../../commands/utility/lyseo.js";
-import { Button } from "../../types/button.js";
+import { type ButtonInteraction } from "discord.js";
+import { getMenuWeekString } from "../../lyseo/jamix.js";
+import { buildEmbed, Refresh, Week } from "../../lyseo/buttons.js";
 
-export const name = "lyseo:refresh";
+export const name = Refresh.name;
 export async function execute(interaction: ButtonInteraction) {
    const menu = await getMenuWeekString();
     const embed = buildEmbed(menu);
-    const buttons = await buildButtonsWeek();
+    const buttons = await Week.buildButtons();
     await interaction.update({
       embeds: [embed],
       components: [buttons]
     });
-}
-
-export function createButton(): Button {
-  return new Button(name).setLabel("Päivitä").setStyle(ButtonStyle.Secondary);
 }
