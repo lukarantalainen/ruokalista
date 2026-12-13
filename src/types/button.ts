@@ -30,7 +30,6 @@ export class Button extends ButtonBuilder {
     const dateStr = formatDate(this.date);
     const id = `${this.id}:${dateStr}`;
     this.setCustomId(id);
-    this.setLabel(dateStr);
     return this;
   }
   
@@ -39,29 +38,6 @@ export class Button extends ButtonBuilder {
     this.date.setDate(this.date.getDate() - 1);
 
     const dateStr = formatDate(this.date);
-    const id = `${this.id}:${dateStr}`;
-    this.setCustomId(id);
-    this.setLabel(dateStr);
-    return this;
-  }
-
-  incrementDay(date: Date): Button {
-    if (date.getDay() < 4) {
-      date.setDate(date.getDate());
-    }
-
-    const dateStr = formatDate(date);
-    const id = `${this.id}:${dateStr}`;
-    this.setCustomId(id);
-    return this;
-  }
-
-  decrementDay(date: Date): Button {
-    if (0 < date.getDay()) {
-      date.setDate(date.getDate());
-    }
-
-    const dateStr = formatDate(date);
     const id = `${this.id}:${dateStr}`;
     this.setCustomId(id);
     return this;

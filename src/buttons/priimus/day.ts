@@ -40,7 +40,7 @@ function getDate() {
 
 export function createButton(): Button {
   const date = getDate()
-  return new Button(name).setLabel(date.toString()).setStyle(ButtonStyle.Primary).setDate(date);
+  return new Button(name).setLabel("Näytä päivä").setStyle(ButtonStyle.Primary).setDate(date);
 }
 
 export function buildButtons(date: Date): ActionRowBuilder<Button> {
