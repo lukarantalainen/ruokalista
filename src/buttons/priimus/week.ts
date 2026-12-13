@@ -1,13 +1,13 @@
 import { ButtonInteraction, ButtonStyle } from "discord.js";
-import { buildButtonsWeek, buildEmbed } from "../../commands/utility/priimus.js";
 import { getWeek } from "../../priimus/priimus.js";
 import { Button } from "../../types/button.js";
+import { buildEmbed, Week } from "../../priimus/buttons.js";
 
-export const name = "priimus:show-week";
+export const name = Week.name;
 export async function execute(interaction: ButtonInteraction) {
   const menu = await getWeek();
   const embed = buildEmbed(menu);
-  const buttons = buildButtonsWeek();
+  const buttons = Week.buildButtons();
   await interaction.update({
     embeds: [embed],
     components: [buttons]

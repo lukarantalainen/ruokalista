@@ -23,9 +23,7 @@ export function getDateFromButton(customId: string): Date {
   const year = dateStr.substring(0, 4);
   const month = dateStr.substring(4, 6);
   const day = dateStr.substring(6, 8);
-  console.log(year+month+day);
   let date = new Date(Number(year), Number(month) - 1, Number(day));
-  console.log(date.toString());
   return new Date(Number(year), Number(month) - 1, Number(day));
 }
 
@@ -36,3 +34,21 @@ export function getButtonId(customId: string): string {
   }
   return customId;
 }
+
+function getMonday(date: Date): Date {
+  let monday = new Date(date);
+
+  const diff = (date.getDay() === 0) ? 6 : (date.getDay() - 1);
+  monday.setDate(date.getDate() - diff + 7);
+  return monday;
+}
+
+export function getDate() {
+  let date = new Date();
+  const day = date.getDay();
+  if (day == 0 || day == 6) {
+    date = getMonday(date);
+  }
+  return date;
+}
+
