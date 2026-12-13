@@ -16,11 +16,11 @@ export async function execute(interaction: Interaction) {
   const embed = buildEmbed(menu);
   const buttons = buildButtonsDay();
 
-  console.log({
-    command: interaction.commandName,
-    replied: interaction.replied,
-    deferred: interaction.deferred,
-  });
+  // console.log({
+  //   command: interaction.commandName,
+  //   replied: interaction.replied,
+  //   deferred: interaction.deferred,
+  // });
 
   await interaction.reply({ embeds: [embed], components: [buttons] });
 }

@@ -10,7 +10,8 @@ export async function getWeek(): Promise<string> {
 
 export async function getMenuDay(day: Day): Promise<string> {
 	const menu = await getMenu();
-	console.log("menu: " + menu + " day: " + day);
+	// console.log("menu: " + menu + " day: " + day);
+	if (day > 4) return menu[0] || "undefined";
 	return menu[day] || "undefined";
 }
 

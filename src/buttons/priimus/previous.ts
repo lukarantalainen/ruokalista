@@ -1,4 +1,4 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
+import { ActionRowBuilder, ButtonStyle } from "discord.js";
 import type { ButtonInteraction } from "discord.js";
 import { buildEmbed } from "../../commands/utility/priimus.js";
 import { getMenuDay } from "../../priimus/priimus.js";
@@ -21,14 +21,14 @@ export async function execute(interaction: ButtonInteraction) {
     });
 }
 
-export function createButton(): Button {
-  return new Button(name).setLabel("Edellinen").setStyle(ButtonStyle.Secondary);
+export function createButton(date: Date): Button {
+  return new Button(name).setLabel("Edellinen").setDate(date).setStyle(ButtonStyle.Secondary);
 }
 
 function updateButtons(date: Date): ActionRowBuilder<Button> {
   const week = Week.createButton();
-  const previous = createButton().decrementDay(date);
-  const next = Next.createButton().decrementDay(date);
+  const previous = createButton(date).decrementDate();
+  const next = Next.createButton(date).incrementDate();
 
   const row = new ActionRowBuilder<Button>().addComponents(previous, next, week);
   return row;
