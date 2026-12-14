@@ -10,10 +10,10 @@ export const data = new SlashCommandBuilder()
     .setDescription("The name for the role"))
   .addStringOption((option) => option
     .setName("color")
-    .setDescription("The color for the role"));
+    .setDescription("The color for the role as a hex code e.g. ffffff or #f522aa"));
 export async function execute(interaction: Interaction) {
   if (!interaction.isChatInputCommand()) return;
-  
+
   const canCreateRole = await checkBotPermissions(interaction.client, interaction.guildId || "", PermissionFlagsBits.ManageRoles);
   if (!canCreateRole) {
     interaction.reply("No permissions to give a role.");
@@ -24,7 +24,8 @@ export async function execute(interaction: Interaction) {
   if (!name) {
     throw new Error("The role has no name.");
   }
-  const color = interaction.options.getString("color") || "ffffff";
+  let color = interaction.options.getString("color") || "ffffff";
+  if (color[0] == '#') color = color.substring(1);
 
   const guild = interaction.guild;
   if (!guild) {
@@ -37,6 +38,10 @@ export async function execute(interaction: Interaction) {
     }
   })
 
-  interaction.reply(`Created role @${name}`);
-  console.log(`Created role @${name}`);
+  interaction.deferReply();
+  setTimeout(() => {
+    const role = guild.roles.cache.find(r => r.name === name);
+    interaction.editReply(`Created role ${role}`);
+    console.log(`Created role "${name}"`);
+  }, 1000);
 }

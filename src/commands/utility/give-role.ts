@@ -49,6 +49,6 @@ export async function execute(interaction: Interaction) {
   }
 
   member.roles.add(role);
-  interaction.reply(`Added role ${role.name} to member ${member.displayName}`);
-  console.log(`Added role ${role.name} to member ${member.displayName}`);
+  interaction.reply(`Added role ${role} to member ${member}`);
+  console.log(`Added role "${role.name}" to member "${member.displayName}"`);
 }
