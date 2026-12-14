@@ -1,3 +1,5 @@
+import { Client } from "discord.js";
+
 export function getStringFromDate(date: Date): string {
   const year = String(date.getFullYear());
   const month = date.getMonth() + 1;
@@ -60,4 +62,18 @@ export async function getImage(query: string) {
   });
 
   return response;
+}
+
+export async function checkBotPermissions(client: Client, guildId: string, permission: bigint, channelId = null) {
+  const guild = await client.guilds.fetch(guildId);
+  const botMember = guild.members.me || await guild.members.fetchMe();
+
+  if (channelId) {
+    const channel = await guild.channels.fetch(channelId);
+    const channelPerms = channel?.permissionsFor(botMember);
+    return channelPerms?.has(permission);
+  } else {
+    const guildPerms = botMember.permissions;
+    return guildPerms?.has(permission);
+  }
 }
