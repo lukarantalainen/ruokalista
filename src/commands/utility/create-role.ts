@@ -7,7 +7,8 @@ export const data = new SlashCommandBuilder()
   .setDescription("Create a new role")
   .addStringOption((option) => option
     .setName("name")
-    .setDescription("The name for the role"))
+    .setDescription("The name for the role")
+    .setRequired(true))
   .addStringOption((option) => option
     .setName("color")
     .setDescription("The color for the role as a hex code e.g. ffffff or #f522aa"));

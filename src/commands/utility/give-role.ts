@@ -7,24 +7,26 @@ export const data = new SlashCommandBuilder()
   .setDescription("Give a role to a member")
   .addUserOption((option) => option
     .setName("user")
-    .setDescription("The user you want to give the role to"))
+    .setDescription("The user you want to give the role to")
+    .setRequired(true))
   .addRoleOption((option) => option
     .setName("role")
-    .setDescription("The role you are giving"));
+    .setDescription("The role you are giving")
+    .setRequired(true));
 export async function execute(interaction: Interaction) {
   if (!interaction.isChatInputCommand()) return;
-  
+
   const canGiveRole = await checkBotPermissions(interaction.client, interaction.guildId || "", PermissionFlagsBits.ManageRoles);
   if (!canGiveRole) {
     interaction.reply("No permissions to give a role.");
     return;
   }
-  
+
   const guild = interaction.guild;
   if (!guild) {
     throw new Error("Guild not found.");
   }
-  
+
   const APIRole = interaction.options.getRole("role");
   if (!APIRole) {
     throw new Error("Role not found.");
